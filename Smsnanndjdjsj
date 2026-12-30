@@ -1,0 +1,362 @@
+--========================================
+-- DAVI HUB CYBER | LOCAL LUAU
+--========================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local PASSWORD = "2347"
+
+local function humanoid()
+    local char = player.Character
+    return char and char:FindFirstChildOfClass("Humanoid")
+end
+
+local function root()
+    local char = player.Character
+    return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+-- LOADING
+local gui = Instance.new("ScreenGui")
+gui.Name = "DaviHubCyber"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local loading = Instance.new("Frame")
+loading.Size = UDim2.fromOffset(280,190)
+loading.Position = UDim2.new(.5,-140,.5,-95)
+loading.BackgroundColor3 = Color3.fromRGB(5,12,27)
+loading.Parent = gui
+
+Instance.new("UICorner",loading).CornerRadius = UDim.new(0,12)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,45)
+title.BackgroundTransparency = 1
+title.Text = "⚡ DAVI HUB CYBER"
+title.TextColor3 = Color3.fromRGB(0,190,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.Parent = loading
+
+local status = Instance.new("TextLabel")
+status.Position = UDim2.fromOffset(0,48)
+status.Size = UDim2.new(1,0,0,25)
+status.BackgroundTransparency = 1
+status.Text = "Carregando..."
+status.TextColor3 = Color3.new(1,1,1)
+status.Parent = loading
+
+local barBack = Instance.new("Frame")
+barBack.Position = UDim2.fromOffset(20,85)
+barBack.Size = UDim2.new(1,-40,0,10)
+barBack.BackgroundColor3 = Color3.fromRGB(20,35,55)
+barBack.Parent = loading
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(0,170,255)
+bar.Parent = barBack
+
+for i=1,100 do
+    bar.Size = UDim2.new(i/100,0,1,0)
+    status.Text = "Carregando... "..i.."%"
+    task.wait(.02)
+end
+
+local pass = Instance.new("TextBox")
+pass.Position = UDim2.fromOffset(20,115)
+pass.Size = UDim2.new(1,-40,0,30)
+pass.PlaceholderText = "Digite a senha"
+pass.Text = ""
+pass.ClearTextOnFocus = false
+pass.BackgroundColor3 = Color3.fromRGB(13,29,49)
+pass.TextColor3 = Color3.new(1,1,1)
+pass.Font = Enum.Font.Gotham
+pass.Parent = loading
+
+local enter = Instance.new("TextButton")
+enter.Position = UDim2.fromOffset(20,153)
+enter.Size = UDim2.new(1,-40,0,27)
+enter.Text = "ENTRAR"
+enter.BackgroundColor3 = Color3.fromRGB(0,100,180)
+enter.TextColor3 = Color3.new(1,1,1)
+enter.Parent = loading
+
+local unlocked = false
+
+enter.Activated:Connect(function()
+    if pass.Text == PASSWORD then
+        unlocked = true
+        status.Text = "Acesso liberado!"
+    else
+        status.Text = "Senha incorreta!"
+        pass.Text = ""
+    end
+end)
+
+repeat task.wait() until unlocked
+loading:Destroy()
+
+-- PAINEL
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(255,370)
+main.Position = UDim2.new(.5,-127,.5,-185)
+main.BackgroundColor3 = Color3.fromRGB(5,12,27)
+main.Parent = gui
+
+Instance.new("UICorner",main).CornerRadius = UDim.new(0,10)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0,160,255)
+stroke.Thickness = 2
+stroke.Parent = main
+
+-- CABEÇALHO
+local header = Instance.new("TextButton")
+header.Size = UDim2.new(1,0,0,36)
+header.Text = "⚡ DAVI HUB CYBER     -"
+header.BackgroundColor3 = Color3.fromRGB(0,65,110)
+header.TextColor3 = Color3.new(1,1,1)
+header.Font = Enum.Font.GothamBold
+header.Parent = main
+
+-- ARRASTAR
+local dragging = false
+local dragStart
+local startPosition
+
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPosition = main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseMovement) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+-- CONTEÚDO
+local content = Instance.new("Frame")
+content.Position = UDim2.fromOffset(8,43)
+content.Size = UDim2.new(1,-16,1,-50)
+content.BackgroundTransparency = 1
+content.Parent = main
+
+local function textbox(y,placeholder)
+    local box = Instance.new("TextBox")
+    box.Position = UDim2.fromOffset(0,y)
+    box.Size = UDim2.new(1,0,0,32)
+    box.PlaceholderText = placeholder
+    box.BackgroundColor3 = Color3.fromRGB(13,29,49)
+    box.TextColor3 = Color3.new(1,1,1)
+    box.Font = Enum.Font.Gotham
+    box.TextSize = 12
+    box.Parent = content
+    return box
+end
+
+local nickBox = textbox(0,"Seu nick")
+local reasonBox = textbox(38,"Motivo do Kick")
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Position = UDim2.fromOffset(0,78)
+scroll.Size = UDim2.new(1,0,1,-78)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 3
+scroll.Parent = content
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0,5)
+layout.Parent = scroll
+
+-- PRISÃO DE VIDRO LOCAL
+local jailParts = {}
+
+local function unjail()
+    for _,part in ipairs(jailParts) do
+        if part.Parent then
+            part:Destroy()
+        end
+    end
+    table.clear(jailParts)
+end
+
+local function jail()
+    unjail()
+
+    local r = root()
+    if not r then return end
+
+    local pieces = {
+        {Vector3.new(0,5,-4),Vector3.new(8,10,.3)},
+        {Vector3.new(0,5,4),Vector3.new(8,10,.3)},
+        {Vector3.new(-4,5,0),Vector3.new(.3,10,8)},
+        {Vector3.new(4,5,0),Vector3.new(.3,10,8)},
+        {Vector3.new(0,10,0),Vector3.new(8,.3,8)},
+        {Vector3.new(0,0,0),Vector3.new(8,.3,8)}
+    }
+
+    for _,data in ipairs(pieces) do
+        local part = Instance.new("Part")
+        part.Name = "DaviGlassJail"
+        part.Size = data[2]
+        part.CFrame = r.CFrame * CFrame.new(data[1])
+        part.Anchored = true
+        part.CanCollide = true
+        part.Material = Enum.Material.Glass
+        part.Transparency = .3
+        part.Color = Color3.fromRGB(80,190,255)
+        part.Parent = workspace
+        table.insert(jailParts,part)
+    end
+end
+
+-- COMANDOS
+local frozen = false
+local oldSpeed,oldJump
+
+local commands = {}
+
+commands.jail = jail
+commands.unjail = unjail
+
+commands.freeze = function()
+    local h = humanoid()
+    if not h or frozen then return end
+    oldSpeed = h.WalkSpeed
+    oldJump = h.JumpPower
+    h.WalkSpeed = 0
+    h.JumpPower = 0
+    frozen = true
+end
+
+commands.unfreeze = function()
+    local h = humanoid()
+    if not h then return end
+    h.WalkSpeed = oldSpeed or 16
+    h.JumpPower = oldJump or 50
+    frozen = false
+end
+
+commands.speed = function()
+    local h = humanoid()
+    if h then h.WalkSpeed = 32 end
+end
+
+commands.normalspeed = function()
+    local h = humanoid()
+    if h then h.WalkSpeed = 16 end
+end
+
+commands.jump = function()
+    local h = humanoid()
+    if h then
+        h.UseJumpPower = true
+        h.JumpPower = 75
+    end
+end
+
+commands.sit = function()
+    local h = humanoid()
+    if h then h.Sit = true end
+end
+
+commands.unsit = function()
+    local h = humanoid()
+    if h then h.Sit = false end
+end
+
+commands.kill = function()
+    local h = humanoid()
+    if h then h.Health = 0 end
+end
+
+commands.kick = function(motivo)
+    player:Kick(motivo or (reasonBox.Text ~= "" and reasonBox.Text or "DAVI HUB"))
+end
+
+-- CHAT
+local function runCommand(message)
+    local cmd,motivo = message:match("^[;/](%S+)%s+motivo:(.*)")
+
+    if cmd and cmd:lower() == "kick" then
+        commands.kick(motivo)
+        return
+    end
+
+    cmd = message:match("^[;/](%S+)")
+    if not cmd then return end
+
+    cmd = cmd:lower()
+
+    if commands[cmd] then
+        commands[cmd]()
+    end
+end
+
+-- BOTÕES
+local names = {
+    "jail","unjail","freeze","unfreeze",
+    "speed","normalspeed","jump","sit",
+    "unsit","kill","kick"
+}
+
+for _,name in ipairs(names) do
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1,-4,0,30)
+    button.BackgroundColor3 = Color3.fromRGB(0,58,100)
+    button.TextColor3 = Color3.new(1,1,1)
+    button.Text = name:upper()
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 12
+    button.Parent = scroll
+
+    Instance.new("UICorner",button).CornerRadius = UDim.new(0,5)
+
+    button.Activated:Connect(function()
+        commands[name]()
+    end)
+end
+
+scroll.CanvasSize = UDim2.fromOffset(0,#names*35)
+
+-- MINIMIZAR
+local minimized = false
+
+header.Activated:Connect(function()
+    minimized = not minimized
+    content.Visible = not minimized
+    main.Size = minimized and UDim2.fromOffset(255,36)
+        or UDim2.fromOffset(255,370)
+    header.Text = minimized and "⚡ DAVI HUB CYBER     +"
+        or "⚡ DAVI HUB CYBER     -"
+end)
+
+-- CHAT
+player.Chatted:Connect(runCommand)
+
+print("DAVI HUB CYBER carregado!")
